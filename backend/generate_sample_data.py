@@ -60,7 +60,9 @@ def generate_gait_csv(filename: str, noise_level: float = 0.3):
 
 
 if __name__ == "__main__":
-    data_dir = Path("backend/data")
+    # Determine data directory relative to this script
+    base_dir = Path(__file__).parent
+    data_dir = base_dir / "data"
     data_dir.mkdir(exist_ok=True)
     
     # Normal gait data
